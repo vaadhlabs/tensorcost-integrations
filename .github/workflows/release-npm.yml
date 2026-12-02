@@ -42,11 +42,11 @@ jobs:
     env:
       TC_GUARD_PATTERNS: ${{ secrets.OSS_GUARD_PATTERNS }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v6
         with:
           version: 9.12.0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: pnpm
@@ -91,7 +91,7 @@ jobs:
       # The full rules, always: a publish never runs without the private patterns.
       - name: Guard the tarball
         run: node tools/guard.mjs --archive "${{ steps.pack.outputs.tarball }}" --require-private --gitleaks
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: tarball
           path: ${{ steps.pack.outputs.tarball }}
@@ -105,11 +105,11 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: tarball
           path: /tmp/pack
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           registry-url: "https://registry.npmjs.org"
@@ -126,8 +126,8 @@ jobs:
     if: needs.build.outputs.dir == 'packages/cli'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
         with:
           name: tarball
           path: /tmp/pack
@@ -137,7 +137,7 @@ jobs:
           set -euo pipefail
           echo "sha256=$(sha256sum /tmp/pack/*.tgz | awk '{print $1}')" >> "$GITHUB_OUTPUT"
           echo "url=https://registry.npmjs.org/@tensorcost/cli/-/cli-${{ needs.build.outputs.version }}.tgz" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           repository: ${{ env.HOMEBREW_TAP_REPO }}
           token: ${{ secrets.HOMEBREW_TAP_PAT }}
@@ -167,8 +167,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
         with:
           name: tarball
           path: /tmp/pack

@@ -16,8 +16,8 @@ jobs:
       run:
         working-directory: litellm
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Tag matches pyproject version
@@ -27,7 +27,7 @@ jobs:
           [ "$want" = "$have" ] || { echo "tag $want != pyproject $have"; exit 1; }
       - run: python -m pip install build
       - run: python -m build
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Install gitleaks
@@ -42,7 +42,7 @@ jobs:
         env:
           TC_GUARD_PATTERNS: ${{ secrets.OSS_GUARD_PATTERNS }}
         run: for f in litellm/dist/*; do node tools/guard.mjs --archive "$f" --require-private --gitleaks; done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: dist
           path: litellm/dist/
@@ -54,7 +54,7 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: dist
           path: dist/
