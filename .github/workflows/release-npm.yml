@@ -111,6 +111,7 @@ jobs:
           path: /tmp/pack
       - uses: actions/setup-node@v5
         with:
+          package-manager-cache: false
           node-version: 22
           registry-url: "https://registry.npmjs.org"
       # Trusted publishing needs npm 11.5.1 or later.
